@@ -44,3 +44,4 @@ const init = function () {
     player0E1.classList.add("player--active"); // make player 1 as the first player to play
     player1E1.classList.remove("player--active"); // remove player 1 as the first player to start
 }
+init()
