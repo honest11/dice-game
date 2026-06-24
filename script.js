@@ -23,3 +23,24 @@ const btnHold = document.querySelector(".btn--hold");
 
 // create the dynamic variables (variables that changes)
 let scores, currentScore, activePlayer, playing;
+
+
+// starting conditions
+
+const init = function () {
+    scores = [0, 0]; // set total scores of both player to zero
+    currentScore = 0;  // set current scores of both player current playing to zero
+    activePlayer = 0; // set active player to zero
+    playing = true;   // set a player that is currently playing
+
+    score0E1.textContent = 0; // display the starting score
+    score1E1.textContent = 0; // display the starting score
+    current0E1.textContent = 0; // display the starting score of player 1
+    current1E1.textContent = 0;  // display the starting score of player 2
+
+    diceE1.classList.add("hidden"); // hides the dice at the start of the game
+    player0E1.classList.remove("player--winner"); // remove player 1 as the winner
+    player1E1.classList.remove("player--winner"); // remove player 2 as the winner
+    player0E1.classList.add("player--active"); // make player 1 as the first player to play
+    player1E1.classList.remove("player--active"); // remove player 1 as the first player to start
+}
