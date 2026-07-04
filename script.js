@@ -83,7 +83,7 @@ btnRoll.addEventListener('click', function() {
 
         //  the conditional statement for checking if the currentScore named checked if over the winner target 
 
-        if (check >= 20){
+        if (check >= 30){
 
             // displays the check in the current player display
             document.getElementById(`current--${activePlayer}`).textContent = check;
