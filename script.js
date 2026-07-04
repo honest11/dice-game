@@ -24,7 +24,6 @@ const btnHold = document.querySelector(".btn--hold");
 // create the dynamic variables (variables that changes)
 let scores, currentScore, activePlayer, playing;
 
-
 // starting conditions
 
 const init = function () {
@@ -44,4 +43,114 @@ const init = function () {
     player0E1.classList.add("player--active"); // make player 1 as the first player to play
     player1E1.classList.remove("player--active"); // remove player 1 as the first player to start
 }
-init()
+// init()
+
+/**
+ * function to display switch player based on their color
+ */
+
+const switchPlayer = function () {
+
+    // get the current active player class
+    document.getElementById(`current--${activePlayer}`).textContent = 0;
+
+    // set the current score to zero to start counting again from 1
+    currentScore = 0;
+
+    //  switch to next player css class
+    activePlayer = activePlayer === 0 ? 1 : 0;
+
+    //  change the styling for the players
+    player0E1.classList.toggle('player--active')
+    player1E1.classList.toggle('player--active')
+
+};
+
+
+//  ROLLING THE DICE
+btnRoll.addEventListener('click', function() {
+    if (playing){
+
+        diceE1.classList.remove('hidden');
+        // generate a random dice roll
+        const dice = Math.trunc(Math.random() * 6 + 1);
+
+        // display dice
+        diceE1.src = `dice-${dice}.png`
+
+        //  assigning variable check to the sum of current score which was set to 0 initially to the the figure of dice rolls
+        let check = currentScore + dice
+
+        //  the conditional statement for checking if the currentScore named checked if over the winner target 
+
+        if (check >= 20){
+
+            // displays the check in the current player display
+            document.getElementById(`current--${activePlayer}`).textContent = check;
+            // ends the game
+            playing = false
+            // the check is added to the active player scores
+            scores[activePlayer] += check;
+
+            // displays the scores in the player display
+            document.getElementById(`score--${activePlayer}`).textContent = scores[activePlayer]
+
+            // hides the dice
+            diceE1.classList.add('hidden');
+            // adds the winner css
+            document.querySelector(`.player--${activePlayer}`).classList.add('player--winner');
+
+            // removes active player
+            document.querySelector(`.player--${activePlayer}`).classList.remove('player--active')
+        }
+        // runs whenever the dice isnt 1 
+        else if (dice != 1){
+        // whenever the dice isnt 1 it adds the rolled dice number to the currentscore
+            currentScore += dice;
+            document.getElementById(`current--${activePlayer}`).textContent = currentScore;
+         
+        } 
+        // switches whenever the dice is 1 to the next player
+        else if(dice == 1){
+            switchPlayer()
+        } 
+    } 
+});
+
+//  for new game
+btnNew.addEventListener('click', init);
+
+
+btnHold.addEventListener('click', ()=>{
+
+    if (playing) {
+
+        // add current score to active player's score
+        scores[activePlayer] += currentScore;
+
+        // display the active player's score
+        document.getElementById(`score--${activePlayer}`).textContent = scores[activePlayer]
+
+        // check if active player's total score is >= 100
+        if (scores[activePlayer] >= 30){
+
+            // end the game
+            playing = false;
+            diceE1.classList.add('hidden');
+
+            document
+            .querySelector(`.player--${activePlayer}`)
+            .classList.add('player--winner');
+
+            document
+            .querySelector(`.player--${activePlayer}`)
+            .classList.remove('player--active')
+        }
+        else{
+            // switch to the next player
+            switchPlayer()
+        }
+
+
+    }
+});
